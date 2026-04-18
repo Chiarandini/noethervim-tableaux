@@ -1,0 +1,127 @@
+*noethervim-tableaux.txt*  Mathematical dashboard scenes for snacks.nvim
+
+==============================================================================
+CONTENTS                                          *noethervim-tableaux-contents*
+
+  1. Introduction ............... |noethervim-tableaux-intro|
+  2. Setup ...................... |noethervim-tableaux-setup|
+  3. Commands ................... |noethervim-tableaux-commands|
+  4. Tableaux ................... |noethervim-tableaux-list|
+  5. Custom tableaux ............ |noethervim-tableaux-custom|
+
+==============================================================================
+1. INTRODUCTION                                      *noethervim-tableaux-intro*
+
+A collection of 31 mathematical "tableaux" (dashboard scenes) for
+snacks.nvim's dashboard. Each tableau is a self-contained header preset.
+Many are animated: the constellation scene's stars twinkle, the Mandelbrot
+set sharpens iteration by iteration, the Lorenz attractor's butterfly
+assembles itself in real time.
+
+Daily-rotating presets pick a fresh entry per calendar day: the chalkboard
+shows a different graduate-math theorem, the Cayley table walks through V
+/ Z/4 / Z/5 / S₃, the Lissajous figure switches between five frequency
+ratios, the constellation rotates through twenty mathematicians' names.
+
+==============================================================================
+2. SETUP                                             *noethervim-tableaux-setup*
+
+>lua
+    require("noethervim-tableaux").setup({
+      -- override the bundled mathematician quotes
+      quotes = require("user.data.math_quotes"),
+      -- wire vault preset to a real Obsidian vault
+      vault  = { path = "~/Documents/Vault/", today_cmd = ":ObsidianToday" },
+      -- bind <space>ud to pick, <space>uD to cycle (default true)
+      keymaps = true,
+    })
+<
+
+Full options:
+
+    state_file   string   path where the chosen tableau is persisted
+                          default: stdpath("state")/user_dashboard_variant
+    keymaps      bool     install <space>ud / <space>uD (default true)
+    pick_key     string   keymap to bind to :Tableau picker
+    cycle_key    string   keymap to bind to :TableauNext
+    vault        table    { path, today_cmd } — wires vault preset
+    quotes       table    list of { text, author }; nil → bundled defaults
+    weather      bool     enable wttr.in fetch for constellation (default true)
+
+==============================================================================
+3. COMMANDS                                       *noethervim-tableaux-commands*
+
+                                                                     *:Tableau*
+:Tableau [name]      Switch to the named tableau. With no argument, opens
+                     a vim.ui.select picker over all tableaux.
+
+                                                                 *:TableauNext*
+:TableauNext         Cycle forward through the tableau list.
+
+                                                                 *:TableauPrev*
+:TableauPrev         Cycle backward.
+
+                                                              *:TableauWeather*
+:TableauWeather      Force a wttr.in refresh. Cache lives at
+                     stdpath("cache")/noethervim_tableaux_weather.txt.
+
+                                                                        *:Dash*
+:Dash, :DashNext, :DashPrev    Aliases preserved for muscle memory.
+
+==============================================================================
+4. TABLEAUX                                           *noethervim-tableaux-list*
+
+The 31 presets, in cycle order:
+
+  branding       noether, math, vault
+  daily content  quotes, chalkboard
+  live scene     constellation
+  structure      commutative
+  reveals        typewriter, sieve, sierpinski, lambda, collatz, conway,
+                 matrix, fibonacci, mandelbrot, knight, pi, random-walk,
+                 lorenz, turing
+  daily math     cayley, ulam, partitions, truth-table, catalan
+  geom / top     galton-board, lissajous, konigsberg, cantor,
+                 fundamental-polygon
+
+Plus the meta entries `default` (revert to distro dashboard) and
+`random` (reroll fresh each open).
+
+See readme.md for a one-line description of each.
+
+==============================================================================
+5. CUSTOM TABLEAUX                                  *noethervim-tableaux-custom*
+
+Drop a file at >
+    lua/noethervim-tableaux/presets/<name>.lua
+< returning a preset table: >lua
+    return {
+      name    = "<display-name>",
+      header  = "..." or function() return "..." end,
+      keys    = require("noethervim-tableaux.presets._common").common_keys,
+      on_open = function() ... end,  -- optional, for animations
+    }
+<
+
+For animated tableaux, hold per-tick state in module upvalues and use
+the timers module: >lua
+    local timers = require("noethervim-tableaux.timers")
+    local _tick = 0
+    on_open = function()
+      _tick = 0
+      timers.start("<name>", 200, function()
+        _tick = _tick + 1
+        return _tick < N  -- return false to stop the timer
+      end)
+    end,
+<
+
+Then add the name to `M.order` in `presets/init.lua`.
+
+For presets that depend on plugin config, return >lua
+    local M = {}
+    function M.build(config) return { ... } end
+    return M
+< instead. The registry will call M.build(config) at setup time.
+
+vim:tw=78:ts=4:ft=help
