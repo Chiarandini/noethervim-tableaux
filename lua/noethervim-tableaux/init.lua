@@ -170,21 +170,79 @@ end
 
 function M.list() return registry().order end
 
+-- Captured at setup time so we can restore them when the dashboard closes.
+-- Snacks zeroes both options for the dashboard's window, then registers a
+-- restore handler on its dashboard augroup. Our `apply()` wipes that augroup
+-- (snacks's `init()` clears the augroup on every open), so the restore never
+-- fires for re-renders. We restore here as a fallback.
+local _initial_laststatus = nil
+local _initial_showtabline = nil
+
+-- True for one Opened event right after we pre-configure snacks's dashboard
+-- at setup time. Suppresses the autocmd's own apply so we don't double-render.
+local _skip_next_open = false
+
 function M.setup(opts)
 	M.config = vim.tbl_deep_extend("force", DEFAULT_CONFIG, opts or {})
 	require("noethervim-tableaux.state").set_path(M.config.state_file)
 
-	-- Re-render with the persisted variant whenever snacks opens its dashboard.
+	_initial_laststatus = vim.o.laststatus
+	_initial_showtabline = vim.o.showtabline
+
+	-- ── Pre-configure snacks dashboard so the FIRST render is our preset ──
+	-- This avoids two problems:
+	--   1. The visible flash of the distro's default header before our preset
+	--      replaces it (apply() runs after snacks has already drawn).
+	--   2. The augroup-clear bug: snacks's `init()` always recreates the
+	--      "snacks_dashboard" augroup with `clear = true`. If we re-open via
+	--      apply(), snacks's own laststatus/showtabline restore handler
+	--      (registered on that augroup) gets wiped. By configuring snacks to
+	--      render our preset on its first open(), we never need to re-open
+	--      and snacks's restore stays intact.
+	local chosen = require("noethervim-tableaux.state").read()
+	local render_name = nil
+	if chosen == "random" then
+		render_name = random_concrete()
+	elseif chosen and chosen ~= "" and registry().presets[chosen] then
+		render_name = chosen
+	end
+
+	if render_name then
+		local snacks_ok, snacks = pcall(require, "snacks")
+		if snacks_ok and snacks.config and snacks.config.dashboard then
+			local resolved = opts_for(render_name)
+			if resolved then
+				snacks.config.dashboard.sections = resolved.sections
+				snacks.config.dashboard.preset = vim.tbl_deep_extend("force",
+					snacks.config.dashboard.preset or {}, resolved.preset)
+			end
+		end
+		-- Start any animation BEFORE snacks renders, so its first frame is
+		-- already at tick 0 (not whatever upvalue value the module ended on
+		-- the previous time it ran).
+		local preset = registry().presets[render_name]
+		if preset and preset.on_open then preset.on_open() end
+		_skip_next_open = true
+		if M.config.weather then
+			require("noethervim-tableaux.weather").refresh()
+		end
+	end
+
+	-- ── Mid-session: re-render when snacks opens the dashboard later ──
 	vim.api.nvim_create_autocmd("User", {
 		pattern = "SnacksDashboardOpened",
 		callback = function()
 			if _applying then return end
-			local chosen = require("noethervim-tableaux.state").read()
-			if chosen and chosen ~= ""
-				and (chosen == "random" or registry().presets[chosen]) then
-				vim.schedule(function() M.apply(chosen) end)
+			-- Skip the one Opened that fires right after our setup pre-config.
+			if _skip_next_open then
+				_skip_next_open = false
+				return
+			end
+			local chosen2 = require("noethervim-tableaux.state").read()
+			if chosen2 and chosen2 ~= ""
+				and (chosen2 == "random" or registry().presets[chosen2]) then
+				vim.schedule(function() M.apply(chosen2) end)
 			elseif M.config.weather then
-				-- Otherwise prefetch weather so constellation has data on first pick.
 				require("noethervim-tableaux.weather").refresh()
 			end
 		end,
@@ -192,7 +250,20 @@ function M.setup(opts)
 
 	vim.api.nvim_create_autocmd("User", {
 		pattern = "SnacksDashboardClosed",
-		callback = function() require("noethervim-tableaux.timers").stop_all() end,
+		callback = function()
+			require("noethervim-tableaux.timers").stop_all()
+			-- Snacks's own restore lives on its dashboard augroup, which our
+			-- apply() wipes on re-render. Restore manually as a safety net,
+			-- but only if the option was 0 AND the captured value wasn't.
+			vim.schedule(function()
+				if vim.o.laststatus == 0 and _initial_laststatus and _initial_laststatus ~= 0 then
+					vim.o.laststatus = _initial_laststatus
+				end
+				if vim.o.showtabline == 0 and _initial_showtabline and _initial_showtabline ~= 0 then
+					vim.o.showtabline = _initial_showtabline
+				end
+			end)
+		end,
 	})
 
 	-- Primary commands.
