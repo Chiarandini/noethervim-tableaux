@@ -12,6 +12,38 @@ overlay, daily-rotating mathematician quotes, an Obsidian-vault gem).
 Standalone by design, but slots cleanly into [NoetherVim](https://github.com/Chiarandini/NoetherVim)
 as an optional bundle.
 
+## Gallery
+
+Sixteen of the thirty-one presets. Animated scenes are shown mid-run, and the
+ones marked *daily* pick a different subject each day.
+
+<table>
+<tr>
+<td align="center"><img src="assets/gallery/noether.png" width="250"><br><sub><code>noether</code></sub></td>
+<td align="center"><img src="assets/gallery/chalkboard.png" width="250"><br><sub><code>chalkboard</code></sub></td>
+<td align="center"><img src="assets/gallery/lorenz.png" width="250"><br><sub><code>lorenz</code></sub></td>
+<td align="center"><img src="assets/gallery/mandelbrot.png" width="250"><br><sub><code>mandelbrot</code></sub></td>
+</tr>
+<tr>
+<td align="center"><img src="assets/gallery/conway.png" width="250"><br><sub><code>conway</code></sub></td>
+<td align="center"><img src="assets/gallery/sierpinski.png" width="250"><br><sub><code>sierpinski</code></sub></td>
+<td align="center"><img src="assets/gallery/sieve.png" width="250"><br><sub><code>sieve</code></sub></td>
+<td align="center"><img src="assets/gallery/ulam.png" width="250"><br><sub><code>ulam</code></sub></td>
+</tr>
+<tr>
+<td align="center"><img src="assets/gallery/knight.png" width="250"><br><sub><code>knight</code></sub></td>
+<td align="center"><img src="assets/gallery/galton-board.png" width="250"><br><sub><code>galton-board</code></sub></td>
+<td align="center"><img src="assets/gallery/collatz.png" width="250"><br><sub><code>collatz</code></sub></td>
+<td align="center"><img src="assets/gallery/cantor.png" width="250"><br><sub><code>cantor</code></sub></td>
+</tr>
+<tr>
+<td align="center"><img src="assets/gallery/konigsberg.png" width="250"><br><sub><code>konigsberg</code></sub></td>
+<td align="center"><img src="assets/gallery/fundamental-polygon.png" width="250"><br><sub><code>fundamental-polygon</code></sub></td>
+<td align="center"><img src="assets/gallery/quotes.png" width="250"><br><sub><code>quotes</code></sub></td>
+<td align="center"><img src="assets/gallery/constellation.png" width="250"><br><sub><code>constellation</code></sub></td>
+</tr>
+</table>
+
 ---
 
 ## Requirements
