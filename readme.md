@@ -14,8 +14,8 @@ as an optional bundle.
 
 ## Gallery
 
-Sixteen of the thirty-one presets. Animated scenes are shown mid-run, and the
-ones marked *daily* pick a different subject each day.
+16 of the 31 presets. Animated scenes are caught mid-run; the ones marked
+*daily* pick a different subject each day.
 
 <table>
 <tr>
