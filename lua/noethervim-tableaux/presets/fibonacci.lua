@@ -1,6 +1,5 @@
 --- fibonacci — animated terms + golden ratio convergence
 local U = require("noethervim-tableaux.util")
-local common = require("noethervim-tableaux.presets._common")
 local timers = require("noethervim-tableaux.timers")
 
 local TOTAL = 14
@@ -38,7 +37,6 @@ return {
 		lines[#lines + 1] = ""
 		return table.concat(lines, "\n")
 	end,
-	keys = common.common_keys,
 	on_open = function()
 		_revealed = 1
 		timers.start("fibonacci", 380, function()

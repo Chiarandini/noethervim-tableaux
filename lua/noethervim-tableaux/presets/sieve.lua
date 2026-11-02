@@ -1,6 +1,5 @@
 --- sieve — animated Sieve of Eratosthenes (1..36)
 local U = require("noethervim-tableaux.util")
-local common = require("noethervim-tableaux.presets._common")
 local timers = require("noethervim-tableaux.timers")
 
 local PRIMES = { 2, 3, 5, 7 }
@@ -45,7 +44,6 @@ return {
 		lines[#lines + 1] = ""
 		return table.concat(lines, "\n")
 	end,
-	keys = common.common_keys,
 	on_open = function()
 		_passes = 0
 		timers.start("sieve", 850, function()

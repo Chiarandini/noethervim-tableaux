@@ -1,6 +1,5 @@
 --- partitions — Young-diagram partitions of n (n rotates daily)
 local U = require("noethervim-tableaux.util")
-local common = require("noethervim-tableaux.presets._common")
 
 local function partitions_of(n, max)
 	max = max or n
@@ -43,5 +42,4 @@ return {
 		lines[#lines + 1] = ""
 		return table.concat(lines, "\n")
 	end,
-	keys = common.common_keys,
 }

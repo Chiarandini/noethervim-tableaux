@@ -1,6 +1,5 @@
 --- cantor — animated middle-thirds removal
 local U = require("noethervim-tableaux.util")
-local common = require("noethervim-tableaux.presets._common")
 local timers = require("noethervim-tableaux.timers")
 
 local WIDTH = 54
@@ -51,7 +50,6 @@ return {
 		lines[#lines + 1] = ""
 		return table.concat(lines, "\n")
 	end,
-	keys = common.common_keys,
 	on_open = function()
 		_revealed = 0
 		timers.start("cantor", 700, function()

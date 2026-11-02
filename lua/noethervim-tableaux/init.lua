@@ -48,6 +48,11 @@ end
 -- Guard against the SnacksDashboardOpened → apply → SnacksDashboardOpened loop.
 local _applying = false
 
+--- The dashboard's own keys (the distribution's, or yours), read before the
+--- first tableau replaces them. A tableau without keys of its own shows
+--- these, so the panel stays whatever the dashboard was configured with.
+local base_keys = nil
+
 local function eval_header(h)
 	if type(h) == "function" then
 		local ok, result = pcall(h)
@@ -71,7 +76,7 @@ local function opts_for(name)
 	if not preset then return nil end
 	-- Function section so the header re-evaluates on every Snacks.dashboard.update().
 	return {
-		preset = { keys = preset.keys },
+		preset = { keys = preset.keys or base_keys },
 		sections = {
 			function() return { header = eval_header(preset.header), padding = 2 } end,
 			{ section = "keys", gap = 1, padding = 1 },
@@ -188,6 +193,11 @@ function M.setup(opts)
 
 	_initial_laststatus = vim.o.laststatus
 	_initial_showtabline = vim.o.showtabline
+
+	local snacks_loaded, snacks_mod = pcall(require, "snacks")
+	if snacks_loaded then
+		base_keys = vim.deepcopy(vim.tbl_get(snacks_mod.config, "dashboard", "preset", "keys"))
+	end
 
 	-- ── Pre-configure snacks dashboard so the FIRST render is our preset ──
 	-- This avoids two problems:

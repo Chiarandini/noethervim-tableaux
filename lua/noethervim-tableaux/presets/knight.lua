@@ -1,6 +1,5 @@
 --- knight — animated knight's tour (Beverly 1848 semi-magic)
 local U = require("noethervim-tableaux.util")
-local common = require("noethervim-tableaux.presets._common")
 local timers = require("noethervim-tableaux.timers")
 
 local TOUR = {
@@ -46,7 +45,6 @@ return {
 		lines[#lines + 1] = ""
 		return table.concat(lines, "\n")
 	end,
-	keys = common.common_keys,
 	on_open = function()
 		_step = 0
 		timers.start("knight", 220, function()

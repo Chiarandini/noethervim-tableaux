@@ -1,6 +1,5 @@
 --- cayley — Cayley table for a small group (rotates daily)
 local U = require("noethervim-tableaux.util")
-local common = require("noethervim-tableaux.presets._common")
 
 local GROUPS = {
 	{
@@ -82,5 +81,4 @@ return {
 		lines[#lines + 1] = ""
 		return table.concat(lines, "\n")
 	end,
-	keys = common.common_keys,
 }

@@ -1,5 +1,4 @@
 --- math — compact math glyph bar
-local common = require("noethervim-tableaux.presets._common")
 
 return {
 	name = "math",
@@ -11,5 +10,4 @@ return {
 		"     ─────────────────────────────────────────────── ",
 		"                                                     ",
 	}, "\n"),
-	keys = common.common_keys,
 }

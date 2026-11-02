@@ -1,6 +1,5 @@
 --- pi — animated continued-fraction convergents of π
 local U = require("noethervim-tableaux.util")
-local common = require("noethervim-tableaux.presets._common")
 local timers = require("noethervim-tableaux.timers")
 
 local CONVERGENTS = {
@@ -43,7 +42,6 @@ return {
 		lines[#lines + 1] = ""
 		return table.concat(lines, "\n")
 	end,
-	keys = common.common_keys,
 	on_open = function()
 		_revealed = 1
 		timers.start("pi", 700, function()

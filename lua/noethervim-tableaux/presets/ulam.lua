@@ -1,6 +1,5 @@
 --- ulam — Ulam spiral with primes marked
 local U = require("noethervim-tableaux.util")
-local common = require("noethervim-tableaux.presets._common")
 
 local function ulam_grid()
 	local size = 7
@@ -64,5 +63,4 @@ return {
 		lines[#lines + 1] = ""
 		return table.concat(lines, "\n")
 	end,
-	keys = common.common_keys,
 }

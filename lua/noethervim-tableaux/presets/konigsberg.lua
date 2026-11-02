@@ -1,6 +1,5 @@
 --- konigsberg — the bridges that started graph theory
 local U = require("noethervim-tableaux.util")
-local common = require("noethervim-tableaux.presets._common")
 
 return {
 	name = "konigsberg",
@@ -27,5 +26,4 @@ return {
 		U.center_in("the first paper in graph theory", U.DASH_WIDTH),
 		"",
 	}, "\n"),
-	keys = common.common_keys,
 }

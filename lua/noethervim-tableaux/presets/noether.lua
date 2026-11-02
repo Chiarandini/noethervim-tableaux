@@ -1,5 +1,4 @@
 --- noether — distro-namesake block letters
-local common = require("noethervim-tableaux.presets._common")
 
 return {
 	name = "noether",
@@ -13,5 +12,4 @@ return {
 		"  ╚═╝  ╚═══╝ ╚═════╝ ╚══════╝   ╚═╝   ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝",
 		"                                                              ",
 	}, "\n"),
-	keys = common.common_keys,
 }

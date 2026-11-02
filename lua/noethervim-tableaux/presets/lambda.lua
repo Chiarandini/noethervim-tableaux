@@ -1,6 +1,5 @@
 --- lambda — animated β-reduction of a λ-expression
 local U = require("noethervim-tableaux.util")
-local common = require("noethervim-tableaux.presets._common")
 local timers = require("noethervim-tableaux.timers")
 
 local STEPS = {
@@ -36,7 +35,6 @@ return {
 		lines[#lines + 1] = ""
 		return table.concat(lines, "\n")
 	end,
-	keys = common.common_keys,
 	on_open = function()
 		_revealed = 1
 		timers.start("lambda", 600, function()

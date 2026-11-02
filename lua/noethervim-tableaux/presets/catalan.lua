@@ -1,6 +1,5 @@
 --- catalan — Dyck paths in rotating notation
 local U = require("noethervim-tableaux.util")
-local common = require("noethervim-tableaux.presets._common")
 
 local function dyck_words(n)
 	if n == 0 then return { "" } end
@@ -50,5 +49,4 @@ return {
 		lines[#lines + 1] = ""
 		return table.concat(lines, "\n")
 	end,
-	keys = common.common_keys,
 }

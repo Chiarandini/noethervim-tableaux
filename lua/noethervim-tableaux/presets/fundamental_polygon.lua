@@ -1,6 +1,5 @@
 --- fundamental-polygon — closed surfaces by edge identification
 local U = require("noethervim-tableaux.util")
-local common = require("noethervim-tableaux.presets._common")
 
 local SURFACES = {
 	{
@@ -59,5 +58,4 @@ return {
 			"",
 		}, "\n")
 	end,
-	keys = common.common_keys,
 }

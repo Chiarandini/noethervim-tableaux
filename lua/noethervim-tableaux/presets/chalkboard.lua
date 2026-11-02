@@ -1,6 +1,5 @@
 --- chalkboard — graduate-math equation + theorem name, rotates daily
 local U = require("noethervim-tableaux.util")
-local common = require("noethervim-tableaux.presets._common")
 
 local ENTRIES = {
 	{ eq = "π(x) ~ x / ln x",                              name = "Prime Number Theorem" },
@@ -44,5 +43,4 @@ return {
 		lines[#lines + 1] = ""
 		return table.concat(lines, "\n")
 	end,
-	keys = common.common_keys,
 }

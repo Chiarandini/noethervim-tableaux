@@ -1,6 +1,5 @@
 --- lorenz — animated butterfly attractor in the X-Z plane
 local U = require("noethervim-tableaux.util")
-local common = require("noethervim-tableaux.presets._common")
 local timers = require("noethervim-tableaux.timers")
 
 local W, H = 50, 16
@@ -55,7 +54,6 @@ return {
 		lines[#lines + 1] = ""
 		return table.concat(lines, "\n")
 	end,
-	keys = common.common_keys,
 	on_open = function()
 		init()
 		timers.start("lorenz", 120, function()

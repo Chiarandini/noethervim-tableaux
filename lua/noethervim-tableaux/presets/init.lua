@@ -6,7 +6,9 @@
 ---   • returns a module with `M.build(config)` that returns a preset table.
 ---
 --- A preset table has shape:
----   { name = string, header = (string|fun()), keys = table, on_open?: fun() }
+---   { name = string, header = (string|fun()), keys?: table, on_open?: fun() }
+---
+--- Without `keys`, the tableau shows the dashboard's own keys.
 
 local M = {}
 

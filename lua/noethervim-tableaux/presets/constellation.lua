@@ -14,7 +14,6 @@
 --- A small `☁ Overcast` / `☂ Rain` line is appended if the weather cache
 --- has fresh data (see `noethervim-tableaux.weather`).
 local U = require("noethervim-tableaux.util")
-local common = require("noethervim-tableaux.presets._common")
 local timers = require("noethervim-tableaux.timers")
 local weather = require("noethervim-tableaux.weather")
 
@@ -220,7 +219,6 @@ return {
 			return build_evening(_tick, weather_line)
 		end
 	end,
-	keys = common.common_keys,
 	on_open = function()
 		_tick = 0
 		timers.start("constellation", 900, function()

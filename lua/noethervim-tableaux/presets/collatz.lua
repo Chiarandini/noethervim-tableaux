@@ -1,6 +1,5 @@
 --- collatz — animated 3n+1 trajectory (seed rotates daily)
 local U = require("noethervim-tableaux.util")
-local common = require("noethervim-tableaux.presets._common")
 local timers = require("noethervim-tableaux.timers")
 
 local SEEDS = { 6, 7, 9, 11, 12, 15, 18, 21, 25 }
@@ -53,7 +52,6 @@ return {
 		lines[#lines + 1] = ""
 		return table.concat(lines, "\n")
 	end,
-	keys = common.common_keys,
 	on_open = function()
 		refresh_sequence()
 		_revealed = 1

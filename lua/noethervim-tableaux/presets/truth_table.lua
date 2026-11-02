@@ -1,6 +1,5 @@
 --- truth-table — daily-rotating tautologies
 local U = require("noethervim-tableaux.util")
-local common = require("noethervim-tableaux.presets._common")
 
 local TABLES = {
 	{
@@ -93,5 +92,4 @@ return {
 		lines[#lines + 1] = ""
 		return table.concat(lines, "\n")
 	end,
-	keys = common.common_keys,
 }

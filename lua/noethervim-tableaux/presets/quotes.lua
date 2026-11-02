@@ -2,7 +2,6 @@
 --- Build factory: takes config and uses config.quotes if provided, otherwise
 --- falls back to the bundled default list at data/math_quotes.lua.
 local U = require("noethervim-tableaux.util")
-local common = require("noethervim-tableaux.presets._common")
 
 local M = {}
 
@@ -38,7 +37,6 @@ function M.build(config)
 			lines[#lines + 1] = ""
 			return table.concat(lines, "\n")
 		end,
-		keys = common.common_keys,
 	}
 end
 

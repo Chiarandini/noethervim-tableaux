@@ -1,6 +1,5 @@
 --- conway — animated Game of Life (glider)
 local U = require("noethervim-tableaux.util")
-local common = require("noethervim-tableaux.presets._common")
 local timers = require("noethervim-tableaux.timers")
 
 local ROWS, COLS = 9, 20
@@ -68,7 +67,6 @@ return {
 		lines[#lines + 1] = ""
 		return table.concat(lines, "\n")
 	end,
-	keys = common.common_keys,
 	on_open = function()
 		_tick = 0
 		_cache = { [0] = seed_grid() }

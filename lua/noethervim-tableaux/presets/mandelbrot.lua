@@ -1,6 +1,5 @@
 --- mandelbrot — animated escape-time render, max iter grows per tick
 local U = require("noethervim-tableaux.util")
-local common = require("noethervim-tableaux.presets._common")
 local timers = require("noethervim-tableaux.timers")
 
 local W, H = 50, 18
@@ -50,7 +49,6 @@ return {
 		lines[#lines + 1] = ""
 		return table.concat(lines, "\n")
 	end,
-	keys = common.common_keys,
 	on_open = function()
 		_tick = 0
 		timers.start("mandelbrot", 600, function()

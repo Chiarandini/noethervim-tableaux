@@ -1,5 +1,4 @@
 --- typewriter — animated reveal of the math glyph bar
-local common = require("noethervim-tableaux.presets._common")
 local timers = require("noethervim-tableaux.timers")
 
 local GLYPHS = { "∫", "∂", "∇", "∑", "∏", "⊕", "⊗", "∞" }
@@ -22,7 +21,6 @@ return {
 			"                                                                ",
 		}, "\n")
 	end,
-	keys = common.common_keys,
 	on_open = function()
 		_revealed = 0
 		timers.start("typewriter", 140, function()

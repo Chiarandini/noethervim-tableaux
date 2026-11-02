@@ -4,7 +4,6 @@
 --- the launch keys to a real Obsidian vault. If absent, falls back to
 --- generic launch keys.
 local U = require("noethervim-tableaux.util")
-local common = require("noethervim-tableaux.presets._common")
 local timers = require("noethervim-tableaux.timers")
 
 local M = {}
@@ -31,8 +30,6 @@ function M.build(config)
 			{ icon = " ", key = "c", desc = "Config",            action = ":e $MYVIMRC" },
 			{ icon = " ", key = "q", desc = "Quit",              action = ":qa" },
 		}
-	else
-		keys = common.common_keys
 	end
 
 	return {

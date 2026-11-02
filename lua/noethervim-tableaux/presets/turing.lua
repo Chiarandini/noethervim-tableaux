@@ -1,6 +1,5 @@
 --- turing — animated TM incrementing 0111 → 1000, then auto-restart
 local U = require("noethervim-tableaux.util")
-local common = require("noethervim-tableaux.presets._common")
 local timers = require("noethervim-tableaux.timers")
 
 local function init_state()
@@ -60,7 +59,6 @@ return {
 		lines[#lines + 1] = ""
 		return table.concat(lines, "\n")
 	end,
-	keys = common.common_keys,
 	on_open = function()
 		_tm = init_state()
 		timers.start("turing", 700, function()

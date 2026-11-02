@@ -1,6 +1,5 @@
 --- sierpinski — Pascal's triangle mod 2, building row by row
 local U = require("noethervim-tableaux.util")
-local common = require("noethervim-tableaux.presets._common")
 local timers = require("noethervim-tableaux.timers")
 
 local TOTAL = 16
@@ -34,7 +33,6 @@ return {
 		lines[#lines + 1] = ""
 		return table.concat(lines, "\n")
 	end,
-	keys = common.common_keys,
 	on_open = function()
 		_tick = 0
 		timers.start("sierpinski", 220, function()
