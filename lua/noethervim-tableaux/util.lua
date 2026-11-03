@@ -57,14 +57,11 @@ function M.fading_star(tick, seed, glyph)
 	return glyph or "✧"
 end
 
---- Wrap a scene's body lines with a trailing tagline + optional weather line,
---- then concat into a single header string.
-function M.finish_scene(lines, tagline, weather_label)
+--- Wrap a scene's body lines with a trailing tagline, then concat into a
+--- single header string.
+function M.finish_scene(lines, tagline)
 	lines[#lines + 1] = ""
 	lines[#lines + 1] = M.center_in(tagline, M.DASH_WIDTH)
-	if weather_label then
-		lines[#lines + 1] = M.center_in(weather_label, M.DASH_WIDTH)
-	end
 	lines[#lines + 1] = ""
 	return table.concat(lines, "\n")
 end

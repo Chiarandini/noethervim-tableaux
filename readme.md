@@ -6,8 +6,8 @@ animated number-theoretic processes (the Sieve of Eratosthenes, Collatz
 trajectories, π's continued-fraction convergents) to live dynamical systems
 (Conway's Game of Life, the Lorenz attractor) to topological objects
 (Königsberg bridges, fundamental polygons of closed surfaces) to
-contemplative scenes (a time-of-day sky with twinkling stars and weather
-overlay, daily-rotating mathematician quotes, an Obsidian-vault gem).
+contemplative scenes (a time-of-day sky with twinkling stars, daily-rotating
+mathematician quotes, an Obsidian-vault gem).
 
 Standalone by design, but slots cleanly into [NoetherVim](https://github.com/Chiarandini/NoetherVim)
 as an optional bundle.
@@ -50,8 +50,6 @@ as an optional bundle.
 
 - Neovim ≥ 0.10 (uses `vim.system`, `vim.uv`)
 - [snacks.nvim](https://github.com/folke/snacks.nvim) with `dashboard` enabled
-- `curl` on `$PATH` (only for the optional weather feature in
-  the `constellation` preset)
 
 ---
 
@@ -97,7 +95,6 @@ Pick or cycle with:
 | `:Tableau default`| revert to the distro's plain dashboard (effective restart)|
 | `:TableauNext`    | cycle forward                                             |
 | `:TableauPrev`    | cycle backward                                            |
-| `:TableauWeather` | force-refresh the wttr.in weather cache                   |
 
 Aliases preserved for muscle memory: `:Dash`, `:DashNext`, `:DashPrev`.
 
@@ -119,7 +116,7 @@ Your selection persists across restarts in `stdpath("state")/user_dashboard_vari
 | `vault`               | animated · subtle   | Obsidian-crystal silhouette with shimmering interior, Obsidian-focused keys  |
 | `quotes`              | static · daily      | word-wrapped mathematician quote in a frame                                  |
 | `chalkboard`          | static · daily      | grad-math equation + theorem name (Riemann, Yoneda, Stokes, BSD, Hodge, …)   |
-| `constellation`       | animated · time + weather | dawn / morning / midday / afternoon / dusk / evening / night scene; stars twinkle, sun pulses, weather overlay |
+| `constellation`       | animated · time of day | dawn / morning / midday / afternoon / dusk / evening / night scene; stars twinkle, sun pulses |
 | `commutative`         | static              | category-theory commutative square `A → B, ↓↓, C → D` with `h ∘ f = k ∘ g`   |
 | `typewriter`          | animated            | math glyph bar reveals one glyph at a time with a blinking cursor            |
 | `sieve`               | animated            | Sieve of Eratosthenes on 1–36; each tick crosses out the next prime's multiples |
@@ -163,7 +160,6 @@ require("noethervim-tableaux").setup({
   cycle_key  = "<space>uD",
   vault      = nil,    -- { path = "...", today_cmd = ":ObsidianToday" }
   quotes     = nil,    -- list of { text = "...", author = "..." }
-  weather    = true,   -- enable wttr.in fetch for the constellation preset
 })
 ```
 

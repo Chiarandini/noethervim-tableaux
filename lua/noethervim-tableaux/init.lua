@@ -17,7 +17,6 @@
 ---   :Tableau [name]      switch (no arg → picker)
 ---   :TableauNext         cycle forward
 ---   :TableauPrev         cycle backward
----   :TableauWeather      force-refresh weather cache
 ---
 ---   :Dash, :DashNext, :DashPrev — backwards-compat aliases.
 
@@ -30,7 +29,6 @@ local DEFAULT_CONFIG = {
 	cycle_key  = "<space>uD",
 	vault      = nil,  -- { path, today_cmd }
 	quotes     = nil,  -- list of { text, author }; falls back to bundled defaults
-	weather    = true,
 }
 
 M.config = {}
@@ -233,9 +231,6 @@ function M.setup(opts)
 		local preset = registry().presets[render_name]
 		if preset and preset.on_open then preset.on_open() end
 		_skip_next_open = true
-		if M.config.weather then
-			require("noethervim-tableaux.weather").refresh()
-		end
 	end
 
 	-- ── Mid-session: re-render when snacks opens the dashboard later ──
@@ -252,8 +247,6 @@ function M.setup(opts)
 			if chosen2 and chosen2 ~= ""
 				and (chosen2 == "random" or registry().presets[chosen2]) then
 				vim.schedule(function() M.apply(chosen2) end)
-			elseif M.config.weather then
-				require("noethervim-tableaux.weather").refresh()
 			end
 		end,
 	})
@@ -284,10 +277,6 @@ function M.setup(opts)
 
 	vim.api.nvim_create_user_command("TableauNext",    function() M.cycle(1) end,  { desc = "Next tableau" })
 	vim.api.nvim_create_user_command("TableauPrev",    function() M.cycle(-1) end, { desc = "Previous tableau" })
-	vim.api.nvim_create_user_command("TableauWeather", function()
-		require("noethervim-tableaux.weather").refresh(true)
-		vim.notify("Tableaux: weather refresh queued", vim.log.levels.INFO)
-	end, { desc = "Force-refresh weather cache" })
 
 	-- Backwards-compat aliases (the muscle-memory crowd).
 	vim.api.nvim_create_user_command("Dash", function(ctx)

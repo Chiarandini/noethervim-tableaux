@@ -46,7 +46,6 @@ Full options:
     cycle_key    string   keymap to bind to :TableauNext
     vault        table    { path, today_cmd } — wires vault preset
     quotes       table    list of { text, author }; nil → bundled defaults
-    weather      bool     enable wttr.in fetch for constellation (default true)
 
 ==============================================================================
 3. COMMANDS                                       *noethervim-tableaux-commands*
@@ -60,10 +59,6 @@ Full options:
 
                                                                  *:TableauPrev*
 :TableauPrev         Cycle backward.
-
-                                                              *:TableauWeather*
-:TableauWeather      Force a wttr.in refresh. Cache lives at
-                     stdpath("cache")/noethervim_tableaux_weather.txt.
 
                                                                         *:Dash*
 :Dash, :DashNext, :DashPrev    Aliases preserved for muscle memory.

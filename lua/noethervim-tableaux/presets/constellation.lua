@@ -1,4 +1,4 @@
---- constellation — time + weather aware sky
+--- constellation — time-of-day sky
 ---
 --- One scene per time-of-day window:
 ---   00-05  late night        ✦ twinkling stars + crescent moon
@@ -11,11 +11,8 @@
 ---
 --- The sun's interior char pulses ☀ → ◉ → ☀ → ○ each tick.
 --- At dawn/dusk/evening, accent stars fade on/off with the tick.
---- A small `☁ Overcast` / `☂ Rain` line is appended if the weather cache
---- has fresh data (see `noethervim-tableaux.weather`).
 local U = require("noethervim-tableaux.util")
 local timers = require("noethervim-tableaux.timers")
-local weather = require("noethervim-tableaux.weather")
 
 local _tick = 0
 
@@ -44,7 +41,7 @@ local STARS = {
 	{7, 21}, {7, 42},
 }
 
-local function build_night(tick, mathematician, weather_label)
+local function build_night(tick, mathematician)
 	local width = 60
 	local rows = {}
 	for r = 1, 7 do
@@ -60,16 +57,13 @@ local function build_night(tick, mathematician, weather_label)
 	table.insert(lines, 1, string.rep(" ", width))
 	table.insert(lines, string.rep(" ", width))
 	table.insert(lines, U.center_in("— " .. mathematician .. " —", width))
-	if weather_label then
-		table.insert(lines, U.center_in(weather_label, width))
-	end
 	table.insert(lines, string.rep(" ", width))
 	return table.concat(lines, "\n")
 end
 
 -- ── Daytime scene builders ───────────────────────────────────────────
 
-local function build_dawn(tick, weather_label)
+local function build_dawn(tick)
 	local s = U.sun_char(tick)
 	local st1 = U.fading_star(tick, 0, "✧")
 	local st2 = U.fading_star(tick, 2, "·")
@@ -87,10 +81,10 @@ local function build_dawn(tick, weather_label)
 		"                        '─────'                             ",
 		"                                                            ",
 	}
-	return U.finish_scene(lines, "dawn — first axiom", weather_label)
+	return U.finish_scene(lines, "dawn — first axiom")
 end
 
-local function build_morning(tick, weather_label)
+local function build_morning(tick)
 	local s = U.sun_char(tick)
 	local lines = {
 		"                                                            ",
@@ -107,10 +101,10 @@ local function build_morning(tick, weather_label)
 		"                      /     |     \\                         ",
 		"                                                            ",
 	}
-	return U.finish_scene(lines, "morning — fresh theorems", weather_label)
+	return U.finish_scene(lines, "morning — fresh theorems")
 end
 
-local function build_midday(tick, weather_label)
+local function build_midday(tick)
 	local s = U.sun_char(tick)
 	local lines = {
 		"                                                            ",
@@ -125,10 +119,10 @@ local function build_midday(tick, weather_label)
 		"                         /  |  \\                            ",
 		"                                                            ",
 	}
-	return U.finish_scene(lines, "midday — stay sharp", weather_label)
+	return U.finish_scene(lines, "midday — stay sharp")
 end
 
-local function build_afternoon(tick, weather_label)
+local function build_afternoon(tick)
 	local s = U.sun_char(tick)
 	local lines = {
 		"                                                            ",
@@ -143,10 +137,10 @@ local function build_afternoon(tick, weather_label)
 		"                                   /  |  \\                  ",
 		"                                                            ",
 	}
-	return U.finish_scene(lines, "afternoon — the proof is near", weather_label)
+	return U.finish_scene(lines, "afternoon — the proof is near")
 end
 
-local function build_dusk(tick, weather_label)
+local function build_dusk(tick)
 	local s = U.sun_char(tick)
 	local st1 = U.fading_star(tick, 1, "✦")
 	local st2 = U.fading_star(tick, 3, "·")
@@ -163,10 +157,10 @@ local function build_dusk(tick, weather_label)
 		"                                                            ",
 		"                                                            ",
 	}
-	return U.finish_scene(lines, "dusk — twilight over ℝ", weather_label)
+	return U.finish_scene(lines, "dusk — twilight over ℝ")
 end
 
-local function build_evening(tick, weather_label)
+local function build_evening(tick)
 	local st1 = U.fading_star(tick, 0, "✦")
 	local st2 = U.fading_star(tick, 2, "✧")
 	local st3 = U.fading_star(tick, 4, "·")
@@ -189,7 +183,7 @@ local function build_evening(tick, weather_label)
 		"  " .. st7 .. "                                              " .. st8 .. "        ",
 		"                                                            ",
 	}
-	return U.finish_scene(lines, "evening — moon rising", weather_label)
+	return U.finish_scene(lines, "evening — moon rising")
 end
 
 local function is_night(hour) return hour >= 20 or hour < 5 end
@@ -197,26 +191,22 @@ local function is_night(hour) return hour >= 20 or hour < 5 end
 return {
 	name = "constellation",
 	header = function()
-		weather.refresh()
-		local glyph, label = weather.glyph(weather.read())
-		local weather_line = (glyph and label) and (glyph .. "  " .. label) or nil
-
 		local hour = tonumber(os.date("%H"))
 		if is_night(hour) then
 			local who = mathematicians[U.day_index(#mathematicians)]
-			return build_night(_tick, who, weather_line)
+			return build_night(_tick, who)
 		elseif hour >= 5 and hour < 8 then
-			return build_dawn(_tick, weather_line)
+			return build_dawn(_tick)
 		elseif hour >= 8 and hour < 11 then
-			return build_morning(_tick, weather_line)
+			return build_morning(_tick)
 		elseif hour >= 11 and hour < 14 then
-			return build_midday(_tick, weather_line)
+			return build_midday(_tick)
 		elseif hour >= 14 and hour < 17 then
-			return build_afternoon(_tick, weather_line)
+			return build_afternoon(_tick)
 		elseif hour >= 17 and hour < 20 then
-			return build_dusk(_tick, weather_line)
+			return build_dusk(_tick)
 		else
-			return build_evening(_tick, weather_line)
+			return build_evening(_tick)
 		end
 	end,
 	on_open = function()
