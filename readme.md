@@ -198,3 +198,7 @@ The `chalkboard` theorems and `cayley` groups draw from standard
 graduate algebraic and topological texts. Beverly's 1848 knight's tour
 is reproduced from his published solution. The `quotes` selection is
 curated for insight density rather than completeness.
+
+## License
+
+MIT.
